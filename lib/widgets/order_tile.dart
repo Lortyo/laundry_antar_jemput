@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../models/laundry_order.dart';
-import '../utils/date_text.dart';
-import '../utils/laundry_calculator.dart';
+import '../../models/laundry_order.dart';
+import '../../utils/date_text.dart';
+import '../../utils/laundry_calculator.dart';
 import 'status_chip.dart';
 
 class OrderTile extends StatelessWidget {
