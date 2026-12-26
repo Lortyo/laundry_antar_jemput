@@ -68,3 +68,7 @@ String formatRupiah(int amount) {
 String formatKg(double kg) => kg == kg.roundToDouble()
     ? '${kg.toInt()} kg'
     : '${kg.toString().replaceAll('.', ',')} kg';
+
+/// Terlambat: masih berjalan, tapi jadwal antarnya sudah lewat.
+bool isOverdue(LaundryOrder order, DateTime now) =>
+    order.status.isActive && order.deliveryAt.isBefore(now);

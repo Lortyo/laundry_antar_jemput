@@ -120,4 +120,19 @@ void main() {
     expect(formatKg(3), '3 kg');
     expect(formatKg(2.5), '2,5 kg');
   });
+
+  test('terlambat: masih berjalan dan jadwal antar sudah lewat', () {
+    final now = DateTime(2026, 12, 30, 12);
+    final late = order(deliveryAt: DateTime(2026, 12, 29, 9));
+    expect(isOverdue(late, now), isTrue);
+    expect(isOverdue(late.copyWith(status: OrderStatus.done), now), isFalse);
+    expect(
+      isOverdue(late.copyWith(status: OrderStatus.cancelled), now),
+      isFalse,
+    );
+    expect(
+      isOverdue(order(deliveryAt: DateTime(2026, 12, 31, 9)), now),
+      isFalse,
+    );
+  });
 }
