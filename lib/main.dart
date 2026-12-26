@@ -14,12 +14,12 @@ class LaundryApp extends StatelessWidget {
   const LaundryApp({super.key});
 
   ThemeData _theme(Brightness brightness) => ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF00897B),
-          brightness: brightness,
-        ),
-      );
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF00897B),
+      brightness: brightness,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
