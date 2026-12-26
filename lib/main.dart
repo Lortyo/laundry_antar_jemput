@@ -2,16 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'controllers/laundry_controller.dart';
 import 'pages/home_page.dart';
+import 'services/laundry_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID');
-  runApp(const LaundryApp());
+  final controller = LaundryController(LaundryStorage())..load();
+  runApp(LaundryApp(controller: controller));
 }
 
 class LaundryApp extends StatelessWidget {
-  const LaundryApp({super.key});
+  const LaundryApp({super.key, required this.controller});
+
+  final LaundryController controller;
 
   ThemeData _theme(Brightness brightness) => ThemeData(
     useMaterial3: true,
@@ -37,7 +42,7 @@ class LaundryApp extends StatelessWidget {
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
         child: child!,
       ),
-      home: const HomePage(),
+      home: HomePage(controller: controller),
     );
   }
 }
