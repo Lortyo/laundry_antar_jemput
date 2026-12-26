@@ -117,5 +117,7 @@ void main() {
     expect(formatRupiah(1250000), 'Rp1.250.000');
     expect(formatRupiah(26000), 'Rp26.000');
     expect(formatRupiah(0), 'Rp0');
+    expect(formatKg(3), '3 kg');
+    expect(formatKg(2.5), '2,5 kg');
   });
 }

@@ -63,3 +63,8 @@ String formatRupiah(int amount) {
   }
   return '${amount < 0 ? '-' : ''}Rp$buffer';
 }
+
+/// Contoh: 3 menjadi "3 kg", 2.5 menjadi "2,5 kg".
+String formatKg(double kg) => kg == kg.roundToDouble()
+    ? '${kg.toInt()} kg'
+    : '${kg.toString().replaceAll('.', ',')} kg';
