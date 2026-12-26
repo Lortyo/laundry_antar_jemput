@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../controllers/laundry_controller.dart';
 import 'order_form_page.dart';
+import 'orders_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.controller});
@@ -27,11 +28,25 @@ class HomePage extends StatelessWidget {
         body: Center(
           child: controller.loading
               ? const CircularProgressIndicator()
-              : Text(
-                  controller.orders.isEmpty
-                      ? 'Belum ada pesanan'
-                      : '${controller.activeOrders.length} pesanan aktif '
-                            'dari ${controller.orders.length}',
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      controller.orders.isEmpty
+                          ? 'Belum ada pesanan'
+                          : '${controller.activeOrders.length} pesanan aktif '
+                                'dari ${controller.orders.length}',
+                    ),
+                    if (controller.orders.isNotEmpty)
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => OrdersPage(controller: controller),
+                          ),
+                        ),
+                        child: const Text('Lihat Semua Pesanan'),
+                      ),
+                  ],
                 ),
         ),
         floatingActionButton: FloatingActionButton(
