@@ -72,3 +72,14 @@ String formatKg(double kg) => kg == kg.roundToDouble()
 /// Terlambat: masih berjalan, tapi jadwal antarnya sudah lewat.
 bool isOverdue(LaundryOrder order, DateTime now) =>
     order.status.isActive && order.deliveryAt.isBefore(now);
+
+/// Angka-angka untuk kartu ringkasan di Home.
+({int active, int pickupsToday, int deliveriesToday, int overdue}) summarize(
+  List<LaundryOrder> orders,
+  DateTime now,
+) => (
+  active: orders.where((o) => o.status.isActive).length,
+  pickupsToday: pickupsOn(orders, now).length,
+  deliveriesToday: deliveriesOn(orders, now).length,
+  overdue: orders.where((o) => isOverdue(o, now)).length,
+);

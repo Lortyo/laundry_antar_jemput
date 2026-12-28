@@ -81,7 +81,7 @@ void main() {
     expect(order.total, 26000);
     expect(order.status, OrderStatus.waitingPickup);
     expect(find.text('Pesanan disimpan'), findsOneWidget);
-    expect(find.text('1 pesanan aktif dari 1'), findsOneWidget);
+    expect(find.text('Budi'), findsOneWidget); // tampil di Pesanan Aktif
   });
 
   testWidgets('estimasi antar mengikuti layanan yang dipilih', (tester) async {

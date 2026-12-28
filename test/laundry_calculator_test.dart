@@ -135,4 +135,41 @@ void main() {
       isFalse,
     );
   });
+
+  test('ringkasan Home', () {
+    final now = DateTime(2026, 12, 29, 12);
+    final orders = [
+      // Aktif, dijemput dan diantar hari ini.
+      order(
+        id: '1',
+        pickupAt: DateTime(2026, 12, 29, 8),
+        deliveryAt: DateTime(2026, 12, 29, 16),
+      ),
+      // Selesai.
+      order(
+        id: '2',
+        status: OrderStatus.done,
+        pickupAt: DateTime(2026, 12, 26, 9),
+        deliveryAt: DateTime(2026, 12, 28, 9),
+      ),
+      // Aktif tapi terlambat.
+      order(
+        id: '3',
+        pickupAt: DateTime(2026, 12, 26, 9),
+        deliveryAt: DateTime(2026, 12, 28, 9),
+      ),
+      // Dibatalkan, tidak dihitung.
+      order(
+        id: '4',
+        status: OrderStatus.cancelled,
+        pickupAt: DateTime(2026, 12, 29, 7),
+        deliveryAt: DateTime(2026, 12, 29, 9),
+      ),
+    ];
+    final s = summarize(orders, now);
+    expect(s.active, 2);
+    expect(s.pickupsToday, 1);
+    expect(s.deliveriesToday, 1);
+    expect(s.overdue, 1);
+  });
 }
