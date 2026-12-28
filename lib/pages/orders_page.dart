@@ -63,21 +63,25 @@ class _OrdersPageState extends State<OrdersPage> {
           final orders = all.where(_filters[_selected].test).toList();
           return Column(
             children: [
-              SizedBox(
-                height: 56,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  itemCount: _filters.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 8),
-                  itemBuilder: (context, i) => ChoiceChip(
-                    label: Text(_filters[i].label),
-                    selected: i == _selected,
-                    onSelected: (_) => setState(() => _selected = i),
-                  ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < _filters.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          key: Key('filter_${_filters[i].label}'),
+                          label: Text(_filters[i].label),
+                          selected: i == _selected,
+                          onSelected: (_) => setState(() => _selected = i),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               Expanded(

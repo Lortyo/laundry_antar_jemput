@@ -83,3 +83,9 @@ bool isOverdue(LaundryOrder order, DateTime now) =>
   deliveriesToday: deliveriesOn(orders, now).length,
   overdue: orders.where((o) => isOverdue(o, now)).length,
 );
+
+const minPricePerKg = 1000;
+const maxPricePerKg = 100000;
+
+bool isValidPrice(int price) =>
+    price >= minPricePerKg && price <= maxPricePerKg;

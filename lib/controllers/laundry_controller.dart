@@ -160,7 +160,7 @@ class LaundryController extends ChangeNotifier {
   /// Harga baru hanya berlaku untuk pesanan berikutnya.
   Future<void> updatePrices(Map<LaundryService, int> prices) async {
     for (final entry in prices.entries) {
-      if (entry.value > 0) _prices[entry.key] = entry.value;
+      if (isValidPrice(entry.value)) _prices[entry.key] = entry.value;
     }
     notifyListeners();
     await _storage.savePrices(_prices);

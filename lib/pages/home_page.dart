@@ -7,6 +7,7 @@ import 'order_detail_page.dart';
 import 'order_form_page.dart';
 import 'orders_page.dart';
 import 'schedule_page.dart';
+import 'settings_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.controller});
@@ -27,6 +28,18 @@ class HomePage extends StatelessWidget {
 
   void _open(BuildContext context, Widget page) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  }
+
+  Future<void> _openSettings(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => SettingsPage(controller: controller)),
+    );
+    if (saved == true) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Pengaturan disimpan')),
+      );
+    }
   }
 
   Widget _empty(BuildContext context) {
@@ -119,7 +132,18 @@ class HomePage extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) => Scaffold(
-        appBar: AppBar(title: const Text('Laundry Antar Jemput')),
+        appBar: AppBar(
+          title: const Text('Laundry Antar Jemput'),
+          actions: [
+            IconButton(
+              tooltip: 'Pengaturan',
+              icon: const Icon(Icons.settings),
+              onPressed: controller.loading
+                  ? null
+                  : () => _openSettings(context),
+            ),
+          ],
+        ),
         body: controller.loading
             ? const Center(child: CircularProgressIndicator())
             : controller.orders.isEmpty

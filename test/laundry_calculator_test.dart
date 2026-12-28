@@ -172,4 +172,11 @@ void main() {
     expect(s.deliveriesToday, 1);
     expect(s.overdue, 1);
   });
+
+  test('harga per kg dibatasi 1.000 - 100.000', () {
+    expect(isValidPrice(999), isFalse);
+    expect(isValidPrice(1000), isTrue);
+    expect(isValidPrice(100000), isTrue);
+    expect(isValidPrice(100001), isFalse);
+  });
 }

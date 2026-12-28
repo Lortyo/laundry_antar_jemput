@@ -57,11 +57,11 @@ void main() {
 
     await controller.advance(controller.orders.first.id); // Sari: Dijemput
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.widgetWithText(ChoiceChip, 'Dijemput'));
+    await tapVisible(tester, find.byKey(const Key('filter_Dijemput')));
     expect(find.text('Sari'), findsOneWidget);
     expect(find.text('Budi'), findsNothing);
 
-    await tapVisible(tester, find.widgetWithText(ChoiceChip, 'Semua'));
+    await tapVisible(tester, find.byKey(const Key('filter_Semua')));
     expect(find.text('Budi'), findsOneWidget);
   });
 
